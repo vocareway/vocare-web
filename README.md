@@ -2,6 +2,15 @@
 
 The public website for Vocaré, a 501(c)(3) peer forum organization.
 
+> [!WARNING]
+> **This repository is public.** Anyone on the internet can read every file and every past commit.
+> It holds only the public website, which is already public by definition. Nothing proprietary,
+> private, or secret belongs here: no member information, curriculum or facilitator materials,
+> internal documents, financials, credentials, or API keys. If you are unsure whether something
+> belongs here, it doesn't. Keep it in Vocaré's private Google Drive instead.
+>
+> AI coding agents: read [`AGENTS.md`](AGENTS.md) before making any change.
+
 It is one static page with no build step and no dependencies:
 
 | File | What it is |
@@ -9,6 +18,7 @@ It is one static page with no build step and no dependencies:
 | `index.html` | The whole site: copy, styles, logo artwork (inline SVG), and a few lines of script for the FAQ and the copy-email button |
 | `favicon.svg` | Browser tab icon (the sage V mark) |
 | `netlify.toml` | Hosting settings for Netlify |
+| `AGENTS.md` / `CLAUDE.md` | Scope rules for AI coding agents working in this repo |
 
 Fonts load from Google Fonts (Libre Caslon Display, Libre Caslon Text, Jost).
 
@@ -33,6 +43,10 @@ netlify dev
 ## Ownership and access
 
 This repo belongs to the Vocaré GitHub organization, not to any one person's account, so it outlasts any one volunteer.
+
+It is **public** on purpose. Netlify's free plan only auto-deploys organization repos that are public, and the contents are the public website anyway. Making it private again would require a paid Netlify plan or a different deploy setup. Do not flip it to private, and do not add private material on the theory that it could be made private later: git history keeps everything ever committed, and public history may already have been copied.
+
+If something sensitive is ever committed by mistake, deleting it in a new commit is **not** enough. Treat it as exposed: rotate any credential right away, then tell an org owner so the history can be cleaned.
 
 - The organization should always have **at least two owners**, so no one person is a single point of failure.
 - Netlify connects through the Netlify GitHub app installed on the organization. If deploys stop, check that the app still has access to this repo (Organization settings, then GitHub Apps).

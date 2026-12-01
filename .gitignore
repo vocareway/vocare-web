@@ -10,3 +10,13 @@ Thumbs.db
 
 # Vercel CLI local state
 .vercel/
+
+# Secrets: this repo is PUBLIC (see AGENTS.md). These should never exist here,
+# but ignore them so they can't be committed by accident.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*
