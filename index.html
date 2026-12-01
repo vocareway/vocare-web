@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vocaré brings together small groups of enterprising, high-capacity people to clarify and live out their vision for life and leadership.">
+<meta property="og:title" content="Vocaré">
+<meta property="og:description" content="A forum for what matters most.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vocareway.com/">
+<meta name="theme-color" content="#1F3A32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Vocaré | A forum for what matters most</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: one reading column with a left eyebrow rail. Brand: sage V mark + tracked geometric wordmark, extended with deep spruce and a Caslon display serif. Bold moment is the hero. */
+:root {
+  --paper: #F1F2EC;
+  --ink: #17211E;
+  --muted: #505150;
+  --rule: #CDD3CA;
+  --sage: #A8BB7C;
+  --sage-deep: #637A3E;
+  --accent: #2E5A4C;
+  --band: #1F3A32;
+  --band-ink: #EEF1EA;
+  --band-muted: #A9BDB4;
+  --ember: #9C4F1B;
+  --note-bg: #F5E9DA;
+  --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --sans: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121916; --ink: #E6EAE3; --muted: #9AA79F; --rule: #2C3833;
+    --accent: #8CC1AE; --band: #0B110F; --band-ink: #EEF1EA; --band-muted: #93A89F;
+    --ember: #E39A62; --note-bg: #2A2018; --sage: #A8BB7C; --sage-deep: #B7C88E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121916; --ink: #E6EAE3; --muted: #9AA79F; --rule: #2C3833;
+  --accent: #8CC1AE; --band: #0B110F; --band-ink: #EEF1EA; --band-muted: #93A89F;
+  --ember: #E39A62; --note-bg: #2A2018; --sage: #A8BB7C; --sage-deep: #B7C88E; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header + hero band */
+.band { background: var(--band); color: var(--band-ink); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .8rem; color: var(--band-ink); text-decoration: none; }
+.brand .mark { width: 26px; height: 30px; color: var(--sage); flex: none; }
+.brand .word { width: 118px; height: 12px; flex: none; }
+.top nav { display: flex; gap: 1.75rem; font-size: .75rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+.top nav a { color: var(--band-muted); text-decoration: none; }
+.top nav a:hover { color: var(--band-ink); }
+.top nav .hide-sm { display: inline; }
+@media (max-width: 720px) { .top nav .hide-sm { display: none; } }
+
+.hero { position: relative; overflow: hidden; }
+.hero .wrap { position: relative; padding-block: clamp(3rem, 9vw, 7rem) clamp(3.5rem, 9vw, 6.5rem); }
+.hero-mark { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); width: min(38vw, 440px); height: auto; aspect-ratio: 71 / 81; max-width: 100%; color: var(--sage); opacity: .16; pointer-events: none; }
+@media (max-width: 760px) { .hero-mark { display: none; } }
+.lexeme { font-family: var(--serif); font-size: 1rem; color: var(--band-muted); margin: 0 0 1.75rem; }
+.lexeme i { color: var(--sage); font-size: 1.15rem; }
+.lexeme .pos { font-family: var(--sans); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 .6rem; }
+.hero h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.75rem, 8.2vw, 6.4rem); line-height: 1.0; letter-spacing: -.012em;
+  margin: 0 0 2rem; max-width: 13ch; text-wrap: balance;
+}
+.hero .lede { font-family: var(--serif); font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.55; max-width: 36em; margin: 0 0 1.25rem; }
+.hero .sub { color: var(--band-muted); max-width: 38em; margin: 0 0 2.25rem; }
+.btn {
+  display: inline-block; font: 600 .95rem/1 var(--sans); text-decoration: none;
+  background: var(--sage); color: #1A2E27; padding: 1.05rem 1.5rem; border-radius: 2px; letter-spacing: .04em;
+}
+.btn:hover { opacity: .9; }
+
+/* Sections with margin notes */
+section.s { border-top: 1px solid var(--rule); }
+.s > .wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+@media (min-width: 1000px) {
+  .s > .wrap { grid-template-columns: 200px minmax(0, 1fr); gap: 3rem; }
+}
+.eyebrow { font-size: .72rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin: .55rem 0 0; }
+.body { min-width: 0; }
+.body h2 {
+  font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.08; margin: 0 0 1.5rem; text-wrap: balance; max-width: 18ch;
+}
+.body p { max-width: 36em; margin: 0 0 1.1rem; }
+.body p.intro { font-family: var(--serif); font-size: 1.2rem; line-height: 1.55; color: var(--ink); }
+em.term { font-family: var(--serif); font-style: italic; }
+
+/* Four relationships */
+.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2.5rem; margin-top: 2.5rem; }
+@media (max-width: 640px) { .four { grid-template-columns: minmax(0, 1fr); } }
+.rel { border-top: 2px solid var(--sage); padding-top: 1rem; }
+.rel .num { font-family: var(--display); font-size: 1.05rem; color: var(--sage-deep); letter-spacing: .06em; }
+.rel h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; margin: .15rem 0 .5rem; line-height: 1.15; }
+.rel p { margin: 0; color: var(--ink); }
+
+/* Program sequence */
+.steps { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 0; }
+.step { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 1.25rem; position: relative; padding-bottom: 2.25rem; }
+.step:last-child { padding-bottom: 0; }
+.step::before { content: ""; position: absolute; left: calc(1.125rem - .5px); top: 2.4rem; bottom: .3rem; width: 1px; background: var(--rule); }
+.step:last-child::before { display: none; }
+.dot {
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--sage); color: var(--sage-deep);
+  display: grid; place-items: center; font-family: var(--display); font-size: 1rem; background: var(--paper);
+}
+.step h3 { font-family: var(--display); font-weight: 400; font-size: 1.55rem; margin: .1rem 0 .1rem; line-height: 1.2; }
+.step .meta { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 .6rem; }
+.step p { margin: 0 0 .6rem; }
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+@media (max-width: 720px) { .extras { grid-template-columns: minmax(0, 1fr); } }
+.gathering { padding: 1.25rem 1.4rem; border: 1px solid var(--rule); border-radius: 3px; min-width: 0; }
+.gathering h3 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0 0 .35rem; }
+.gathering p { margin: 0; }
+
+/* FAQ accordion */
+.faq { margin-top: 1.5rem; max-width: 42em; border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.25rem;
+  padding: 1.1rem 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.35;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary span { min-width: 0; }
+.faq summary:hover span { color: var(--accent); }
+.faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.plus { flex: none; position: relative; width: 1.9rem; height: 1.9rem; border: 1px solid var(--rule); border-radius: 50%; }
+.plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: .75rem; height: 1.5px; background: var(--sage-deep); transform: translate(-50%, -50%); transition: transform .2s ease; }
+.plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq details[open] .plus { border-color: var(--sage); }
+.faq details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq .a { padding: 0 3rem 1.4rem 0; }
+.faq .a p { margin: 0 0 .8rem; }
+.faq .a p:last-child { margin-bottom: 0; }
+@media (max-width: 520px) { .faq .a { padding-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .plus::before, .plus::after { transition: none; } }
+
+/* Org facts */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 2rem 0 0; border-top: 1px solid var(--rule); max-width: 40em; }
+.facts div { padding: .9rem 1rem .9rem 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: .15rem 0 0; font-family: var(--serif); font-size: 1.05rem; }
+
+/* Contact */
+.contact .body h2 { max-width: 14ch; }
+.addr { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.75rem; }
+.addr .mail {
+  font-family: var(--serif); font-size: clamp(1.3rem, 3vw, 1.75rem); color: var(--accent);
+  user-select: all; overflow-wrap: anywhere;
+}
+.copy {
+  font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: .55rem .9rem;
+}
+
+/* Leadership */
+.founders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.75rem; margin: 2rem 0 2.75rem; }
+@media (max-width: 640px) { .founders { grid-template-columns: minmax(0, 1fr); } }
+.person { border-top: 2px solid var(--sage); padding-top: 1rem; }
+.person h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.15; margin: .15rem 0 .5rem; }
+.person p { margin: 0; }
+.role { font-size: .72rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.board { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 2rem; border-top: 1px solid var(--rule); }
+.board li { padding: .8rem 0; border-bottom: 1px solid var(--rule); font-family: var(--serif); font-size: 1.1rem; }
+.facts dd small { display: block; font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+
+/* v7 additions */
+.lexeme .ph { margin-left: .35rem; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+.cta-note { margin: 0; color: var(--band-muted); font-size: .95rem; max-width: 26em; }
+.program { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+.body h2.sub-h { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: .5rem; }
+.fine { font-size: .9rem; color: var(--muted); margin-top: 1.25rem; }
+.board li { display: flex; flex-direction: column; gap: .15rem; }
+.board li strong { font-weight: 400; }
+.board-role { font-family: var(--sans); font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--sage-deep); }
+.board li .ph { font-family: var(--sans); font-size: .85rem; }
+
+footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .84rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding-block: 2rem 2.5rem; }
+.lockup { display: inline-flex; flex-direction: column; align-items: center; gap: .7rem; color: var(--muted); }
+.lockup .mark { width: 30px; height: 34px; color: var(--sage); }
+.lockup .word { width: 104px; height: 11px; }
+footer .wrap { align-items: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .lede { animation: rise .9s ease-out both; }
+  .hero .lede { animation-delay: .12s; }
+  @keyframes rise { from { opacity: .001; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="v-mark" viewBox="361 240 71 81"><path fill="currentColor" fill-rule="nonzero" d="M 404.125 304.136719 C 404.285156 304.269531 404.285156 304.335938 404.125 304.335938 C 403.148438 306.738281 402.160156 309.191406 401.148438 311.691406 C 400.140625 314.191406 399.066406 316.78125 397.9375 319.449219 C 397.9375 319.648438 397.8125 319.75 397.570312 319.75 C 397.328125 319.75 397.171875 319.648438 397.089844 319.449219 C 396.925781 319.046875 396.679688 318.464844 396.363281 317.695312 C 396.035156 316.929688 363.136719 245.136719 362.648438 244.402344 L 362.648438 244.097656 C 362.734375 243.96875 362.847656 243.898438 363.015625 243.898438 L 377.929688 243.898438 C 378.089844 243.898438 378.214844 243.933594 378.289062 244 C 378.371094 244.066406 378.414062 244.167969 378.414062 244.300781 L 378.414062 245.300781 C 378.414062 245.433594 404.125 304.136719 404.125 304.136719 "/><path fill="currentColor" fill-rule="evenodd" d="M 405.265625 247.683594 C 409.796875 242.425781 416.128906 240.703125 422.355469 242.78125 C 423.816406 243.273438 425.230469 244.019531 426.726562 244.285156 C 427.804688 244.480469 428.988281 244.074219 430.15625 243.933594 C 430.285156 245.59375 425.132812 255.03125 422.488281 257.253906 C 422.152344 255.257812 422.042969 255.492188 421.835938 253.09375 C 421.71875 252.324219 421.816406 250.738281 421.84375 250.371094 C 415.554688 249.683594 412.183594 246.191406 405.265625 247.683594 "/></symbol>
+<symbol id="v-word" viewBox="274 366 245 25"><path fill="currentColor" d="M 296.015625 367.214844 L 286.363281 389.796875 L 284.894531 389.796875 L 275.125 367.214844 L 278.328125 367.214844 L 285.660156 384.785156 L 292.964844 367.214844 Z M 296.015625 367.214844 "/><path fill="currentColor" d="M 341.109375 378.546875 C 341.109375 373.417969 337.230469 369.601562 332.371094 369.601562 C 327.515625 369.601562 323.632812 373.476562 323.632812 378.546875 C 323.632812 383.5625 327.394531 387.410156 332.371094 387.410156 C 337.230469 387.410156 341.109375 383.652344 341.109375 378.546875 M 320.699219 378.640625 C 320.699219 372.039062 325.949219 366.820312 332.371094 366.820312 C 338.789062 366.820312 344.039062 372.070312 344.039062 378.519531 C 344.039062 384.9375 338.847656 390.15625 332.25 390.15625 C 325.679688 390.15625 320.699219 385.085938 320.699219 378.640625 "/><path fill="currentColor" d="M 369.824219 378.578125 C 369.824219 371.613281 375.195312 366.820312 381.523438 366.820312 C 385.738281 366.820312 389.40625 368.898438 391.269531 371.800781 L 389.132812 373.535156 C 387.390625 371.15625 384.734375 369.566406 381.554688 369.566406 C 376.667969 369.566406 372.726562 373.355469 372.726562 378.609375 C 372.726562 383.777344 376.550781 387.410156 381.523438 387.410156 C 384.734375 387.410156 387.457031 385.878906 389.257812 383.5 L 391.324219 385.242188 C 389.289062 388.054688 385.707031 390.128906 381.429688 390.128906 C 375.082031 390.128906 369.824219 385.488281 369.824219 378.578125 "/><path fill="currentColor" d="M 421.96875 381.085938 L 428.6875 381.085938 L 425.335938 372.40625 Z M 429.667969 383.777344 L 420.992188 383.777344 L 418.613281 389.796875 L 415.5 389.796875 L 424.6875 367.214844 L 426.03125 367.214844 L 435.164062 389.796875 L 432.054688 389.796875 Z M 429.667969 383.777344 "/><path fill="currentColor" d="M 464.257812 377.785156 L 468.34375 377.785156 C 471.773438 377.785156 473.054688 375.804688 473.054688 373.8125 C 473.054688 371.765625 471.707031 369.9375 468.988281 369.9375 L 464.257812 369.9375 Z M 467.429688 380.476562 L 464.257812 380.476562 L 464.257812 389.796875 L 461.441406 389.796875 L 461.441406 367.214844 L 468.953125 367.214844 C 473.691406 367.214844 475.953125 370.605469 475.953125 373.875 C 475.953125 376.683594 474.152344 379.558594 470.578125 380.292969 L 476.996094 389.796875 L 473.480469 389.796875 Z M 467.429688 380.476562 "/><path fill="currentColor" d="M 503.8125 367.214844 L 517.652344 367.214844 L 517.652344 369.902344 L 506.625 369.902344 L 506.625 376.960938 L 516.828125 376.960938 L 516.828125 379.648438 L 506.625 379.648438 L 506.625 387.105469 L 517.6875 387.105469 L 517.6875 389.796875 L 503.8125 389.796875 Z M 503.8125 367.214844 "/></symbol>
+</defs></svg>
+<header class="band top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Vocaré home"><svg class="mark" aria-hidden="true"><use href="#v-mark"/></svg><svg class="word" aria-hidden="true"><use href="#v-word"/></svg></a>
+    <nav aria-label="Sections">
+      <a class="hide-sm" href="#philosophy">Philosophy</a>
+      <a class="hide-sm" href="#relationships">Curriculum</a>
+      <a class="hide-sm" href="#questions">Questions</a>
+      <a class="hide-sm" href="#leadership">Leadership</a>
+      <a href="#introductions">Introductions</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <svg class="hero-mark" aria-hidden="true"><use href="#v-mark"/></svg>
+  <div class="wrap">
+    <p class="lexeme"><i>Vocaré</i><span class="pos">from the Latin</span><i>vocare</i>, to call</p>
+    <h1>A forum for what matters most.</h1>
+    <p class="lede">Vocaré brings together small groups of enterprising, high-capacity people to clarify and live out their vision for life and leadership. The work includes knowing our purpose, loving others well, and making a lasting impact on the world through our work.</p>
+    <p class="sub">Vocaré combines personal and leadership development, with forums for men and for women.</p>
+    <div class="cta">
+      <a class="btn" href="#introductions">Ask for an introduction</a>
+      <p class="cta-note">Almost everyone arrives through a friend who has been through the Vocaré experience.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="philosophy">
+  <div class="wrap">
+    <p class="eyebrow">Our philosophy</p>
+    <div class="body">
+      <h2>Transformation happens in groups.</h2>
+      <p class="intro">Most enterprising people have plenty of places to talk about work. Far fewer have a structured forum to engage the full picture: work, family, community, faith, purpose, and all the significant inflection points in life and career.</p>
+      <p>A Vocaré forum is a small group of seven to nine peers who explore how to flourish, challenge one another, adopt new rhythms and practices, and make critical decisions together. Each forum is expertly guided by trained facilitators who lead the semi-annual retreats, direct the monthly meetings, and provide one-on-one coaching.</p>
+      <p>Over time, a group can hold things that no one-on-one relationship can.</p>
+      <p>There is an old Celtic phrase for what we find in the Vocaré community: <em class="term">anam cara</em>, which means soul friends. Many of us had been missing this kind of relationship without ever knowing it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="relationships">
+  <div class="wrap">
+    <p class="eyebrow">Our curriculum</p>
+    <div class="body">
+      <h2>Four key relationships</h2>
+      <p>Each relationship gets six months of focus: a retreat, then the monthly meetings, shared reading, and coaching that carry the work forward. Over two years, we move through all four relationships in the order below.</p>
+      <div class="four">
+        <div class="rel">
+          <div class="num">I</div>
+          <h3>Relationship to self</h3>
+          <p>We start with the story that brought you here: the strategies that made you successful, and the ones that no longer serve you well. We tackle the questions: what are your natural gifts, and what is your <em class="term">telos</em>, the ultimate or intended aim of your life?</p>
+        </div>
+        <div class="rel">
+          <div class="num">II</div>
+          <h3>Relationship to others</h3>
+          <p>The focus shifts to our spouse or partner, our kids, our parents, our friends, the people we lead, and more. Who do you love, and who do you need to forgive? Who needs more attention in your life, and who needs less?</p>
+        </div>
+        <div class="rel">
+          <div class="num">III</div>
+          <h3>Relationship to the transcendent</h3>
+          <p>A core element of the curriculum is who or what we "answer to" that gives direction, meaning, and purpose to our lives. You don't need a particular faith or spirituality, but you do need to be curious about where spirituality fits and its place within human capability and experience.</p>
+        </div>
+        <div class="rel">
+          <div class="num">IV</div>
+          <h3>Relationship to the world</h3>
+          <p>Your work, your service, and how you hope to leave the world a better place than you found it. We tackle purpose, legacy, money, power, sacrifice, and surrender.</p>
+        </div>
+      </div>
+
+      <div class="program" id="program">
+        <h2 class="sub-h">The program</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="dot" aria-hidden="true">1</div>
+            <div>
+              <h3>The intro retreat</h3>
+              <p class="meta">48 hours</p>
+              <p>A guided conversation with respected peers (not a lecture) that establishes the core principles of Vocaré and helps participants begin to clarify important life decisions and practices. For some, the experience is all the push they need. For others, the retreat is exactly the kind of forum they didn't know they needed, and they choose to move forward into a two-year forum.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="dot" aria-hidden="true">2</div>
+            <div>
+              <h3>The forum</h3>
+              <p class="meta">Two years, four retreats, monthly meetings, one-on-one coaching</p>
+              <p>Your forum gathers for a 48-hour retreat twice a year and meets for two hours every month, spending six months on each of the four key relationships. In between, we read together, keep the commitments we made, and show up for each other when life gets hard.</p>
+              <p>Each forum has two dedicated facilitators. Between the first and second year, each member also completes a six-session assessment and one-on-one coaching sequence with one of them.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="dot" aria-hidden="true">3</div>
+            <div>
+              <h3>The alumni program</h3>
+              <p class="meta">Ongoing</p>
+              <p>Every forum wanted to keep going after the two-year program finished, so we created an alumni experience. Alumni groups lead their own monthly meetings, supported in the background by their facilitators. Facilitators lead a three-night retreat once a year.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="extras">
+          <div class="gathering">
+            <h3>The Annual Gathering</h3>
+            <p>Once a year the whole community spends a weekend together, spouses and partners included. It is joyful, and the best combination of work and play we know.</p>
+          </div>
+          <div class="gathering">
+            <h3>Year-round community events</h3>
+            <p>Beyond the Annual Gathering, we bring members together across forums all year: regional events, special speakers, topic-based gatherings, free workshops, and family-oriented events. Your forum is the heart of the experience, and the wider community is there whenever you want more.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="members">
+  <div class="wrap">
+    <p class="eyebrow">Membership</p>
+    <div class="body">
+      <h2>Capable of unusual depth and commitment</h2>
+      <p class="intro">This is how we define high capacity, and it is the one thing all of our members share.</p>
+      <p>High capacity has little to do with money or titles. It means that we are interested in digging way beneath the surface in our relationships. We invest time and effort into our various communities. We are enterprising, and we strive to make our work meaningful. Many of us are at a turning point, wondering what we are meant to become in our next phase of life.</p>
+      <p>Above all, we look for people who are ready to share of themselves and honor the sharing that others do in our community. We come from varied faiths: Buddhist, Christian, Hindu, Jewish, Sikh, and more, with agnostics and atheists too. We are diverse in terms of politics, stages of life, and geography, with members in Texas, New York, Los Angeles, Baltimore, Miami, Toronto, London, and more. We are just as diverse in our training, career fields, hobbies, interests, and nonprofit pursuits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="questions">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <div class="body">
+      <h2>A few things people ask</h2>
+      <div class="faq">
+        <details>
+          <summary><span>What happens at the intro retreat?</span><i class="plus" aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>Expect a lot of discussion, freewriting, and sharing your story, plus exercises designed to produce insights that stick. A member of our Membership Council would be glad to answer your specific questions before you decide.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span>Do I have to join the two-year forum afterward?</span><i class="plus" aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>No. The intro retreat is a complete, standalone experience. The timing has to be right.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span>What does the two-year forum include?</span><i class="plus" aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>Four 48-hour retreats over two years; monthly meetings, usually on Zoom; a six-session assessment and one-on-one coaching sequence with one of your facilitators; access to the Vocaré Library; elective sessions with friends of Vocaré (trusted thought leaders); and the option to join our Annual Gathering.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span>What does it cost?</span><i class="plus" aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>The intro retreat is $2,000 plus your share of food and lodging, usually around $800. The two-year forum is $16,500 a year, payable monthly, quarterly, or annually. Travel and lodging for forum retreats are separate and average about $1,250 per person per retreat.</p>
+            <p>Many members pay through their business, out of an executive coaching or professional development budget.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span>What if I can't afford it?</span><i class="plus" aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>We don't want cost to be the deciding factor for anyone who is a fit. About one in five members receives some scholarship or financial aid, usually partial, from a fund our alumni replenish every year. Just say so in your first conversation.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span>Is Vocaré religious?</span><i class="plus" aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>Spirituality is part of the curriculum, and religion is not required. Our members include Christians and former Christians, Jews, Hindus, Sikhs, Buddhists, agnostics, and atheists. Our cofounders, Jay and Dru, built the program on ancient wisdom from many traditions.</p>
+            <p>What matters is that you're open to exploring how spirit fits into your life, whether you meditate, go to church, or just like time alone in nature. We have no opinion on what you should believe.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span>How is it different from other peer forums?</span><i class="plus" aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>If you've been in a CEO or entrepreneur forum, you'll recognize parts of the structure. The curriculum is different. Work comes up often, but other parts of your life get most of the airtime: letting go of strategies that no longer serve you, and finding a purpose worthy of the next chapter.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="origins">
+  <div class="wrap">
+    <p class="eyebrow">Origins</p>
+    <div class="body">
+      <h2>It started with one weekend</h2>
+      <p>In May 2018, Greg Henry and Clayton Christopher invited a group of friends to Clayton's home in Jackson, Wyoming, along with two coaches they admired, Jay Brenneman and Dru Dodson. Greg and Clayton had both participated in other professionally focused forums and wanted something that encompassed all of life. They had no plan beyond that first weekend.</p>
+      <p>The first retreat in Jackson went so well that every participant was intent on meeting again. Jay and Dru said yes and built out the curriculum. In time, friends of members started asking to join, and we began launching additional forums. That first group still meets today.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="organization">
+  <div class="wrap">
+    <p class="eyebrow">The organization</p>
+    <div class="body">
+      <h2>Small on purpose</h2>
+      <p>Vocaré is a 501(c)(3) nonprofit, and we break even operationally. Operating as a nonprofit mission gives the work the best chance at lasting.</p>
+      <p>Much of the work is performed by alumni who volunteer on our councils for recruiting and membership, program, and community. We train new facilitators slowly, and we are growing through careful curation of new members.</p>
+      <dl class="facts">
+        <div><dt>Status</dt><dd>501(c)(3) nonprofit</dd></div>
+        <div><dt>Forums</dt><dd>Ten and counting<small>Single-sex forums for men and for women</small></dd></div>
+        <div><dt>Scholarships and financial aid</dt><dd>Funded philanthropically, entirely by alumni</dd></div>
+      </dl>
+      <p class="fine">Program fees are payment for a service, so they aren't tax-deductible. Separate donations are.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="leadership">
+  <div class="wrap">
+    <p class="eyebrow">Leadership</p>
+    <div class="body">
+      <h2>Founders and Board</h2>
+      <div class="founders">
+        <div class="person">
+          <p class="role">Cofounder</p>
+          <h3>Jay Brenneman</h3>
+          <p>Spent more than 30 years in private therapy practice, alongside executive coaching, succession advising, and men's groups, before concluding that people change best in groups. Author of <a href="https://www.amazon.com/dp/1736945718" target="_blank" rel="noopener"><em class="term">Take a Larger Way</em></a>.</p>
+        </div>
+        <div class="person">
+          <p class="role">Cofounder</p>
+          <h3>Dru Dodson</h3>
+          <p>A former pastor who left formal church life to follow a wider calling. With Jay, he built the Vocaré curriculum from ancient wisdom across many traditions. Author of <a href="https://www.amazon.com/dp/B0CFZC2K54" target="_blank" rel="noopener"><em class="term">Your Sacred Work</em></a>.</p>
+        </div>
+      </div>
+      <p class="role board-label">Board of directors</p>
+      <ul class="board">
+        <li><strong>Tanner Mezel</strong><span class="board-role">Chair</span></li>
+        <li><strong>Jay Brenneman</strong><span class="board-role">Cofounder</span></li>
+        <li><strong>Dru Dodson</strong><span class="board-role">Cofounder</span></li>
+        <li><strong>Greg Henry</strong></li>
+        <li><strong>Liz Jones-Dilworth</strong></li>
+        <li><strong>Carly Christopher</strong></li>
+        <li><strong>Sunil Lavani</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s contact" id="introductions">
+  <div class="wrap">
+    <p class="eyebrow">Introductions</p>
+    <div class="body">
+      <h2>Most people come through a friend</h2>
+      <p class="intro">If a member sent you here, they'll make an introduction, or already have.</p>
+      <p>If not, please write to us. Tell us a little about yourself and who pointed you our way. Someone from our Membership Council will be in touch to set up a conversation, and we'd be glad to tell you about upcoming intro retreats.</p>
+      <p>Referrals are always welcome at the same address. Whatever comes of it, we're glad you found us.</p>
+      <div class="addr">
+        <a class="mail" id="email" href="mailto:membership@vocareway.com">membership@vocareway.com</a>
+        <button class="copy" id="copy-email" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="lockup" role="img" aria-label="Vocaré"><svg class="mark" aria-hidden="true"><use href="#v-mark"/></svg><svg class="word" aria-hidden="true"><use href="#v-word"/></svg></span>
+    <span>Vocaré is a 501(c)(3) nonprofit organization, incorporated in Colorado.</span>
+    <span>&copy; 2026 Vocaré</span>
+  </div>
+</footer>
+
+
+
+<script>
+(function () {
+  var copyBtn = document.getElementById('copy-email');
+  var email = document.getElementById('email');
+  copyBtn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    function done() { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(email);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copyBtn.textContent = 'Selected';
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>

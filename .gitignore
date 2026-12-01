@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Netlify CLI local state
+.netlify/
+
+# Vercel CLI local state
+.vercel/
