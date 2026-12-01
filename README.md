@@ -61,7 +61,7 @@ If something sensitive is ever committed by mistake, deleting it in a new commit
 
 The `netlify.toml` in this repo sets the publish directory and a couple of security headers; nothing needs to be entered by hand.
 
-**Alternative (Vercel):** this also works on Vercel without changes. Import the repo, set Framework Preset to "Other", leave the build command empty, and set the output directory to `.`. The headers in `netlify.toml` only apply on Netlify.
+**Netlify badge:** Netlify's free plan injects a "Powered by Netlify" badge into the page. A one-line CSS rule at the end of the `<style>` block in `index.html` hides it (`#nl-badge-frame`). If the badge ever reappears, Netlify has probably renamed that element. The supported way to remove it is a paid Netlify plan (Project configuration, then General).
 
 ## Pointing vocareway.com at Netlify
 
